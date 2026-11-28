@@ -60,8 +60,9 @@ a{color:inherit;text-decoration:none}
 .chip.on{background:var(--ink);border-color:var(--ink);color:#f4eee2}
 
 /* ---------- 区块 ---------- */
-.sec{padding:32px 0 6px}
-.sec-head{padding:0 20px 15px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.sec{padding:30px 0 6px}
+.sec:first-of-type{padding-top:26px}
+.sec-head{padding:0 14px 14px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .sec-head h2{font-family:var(--serif);font-size:1.26rem;letter-spacing:.1em}
 .sec-head .more{font-size:.72rem;color:var(--muted);letter-spacing:.1em}
 .count{font-size:.7rem;color:var(--muted);letter-spacing:.08em}
@@ -82,14 +83,30 @@ a{color:inherit;text-decoration:none}
 .sold{position:absolute;top:8px;left:8px;padding:3px 8px;background:rgba(31,25,19,.78);color:#f0e6d4;
   font-size:.58rem;letter-spacing:.14em}
 
-/* ---------- 精选横滑 ---------- */
-.hscroll{display:flex;gap:10px;overflow-x:auto;padding:0 20px 18px;scroll-snap-type:x mandatory;scrollbar-width:none}
-.hscroll::-webkit-scrollbar{display:none}
-.hcard{flex:0 0 63%;scroll-snap-align:start}
-.hcard .ph{aspect-ratio:4/5;overflow:hidden;background:var(--bg2)}
-.hcard .ph img{width:100%;height:100%;object-fit:cover}
-.hcard h3{font-family:var(--serif);font-size:.82rem;margin-top:9px;line-height:1.45}
-.hcard .price{font-family:var(--serif);color:var(--accent);font-size:.84rem;margin-top:3px}
+/* ---------- 首页精选：编辑式马赛克（一大两小） ---------- */
+.mosaic{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:2px;
+  margin:0 14px;background:var(--line);border:1px solid var(--line)}
+.mfeat{grid-column:1/-1;position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:var(--dark2)}
+.mfeat img{width:100%;height:100%;object-fit:cover;object-position:center 42%}
+.mfeat::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,12,7,0) 40%,rgba(18,12,7,.35) 68%,rgba(18,12,7,.9) 100%)}
+.mfeat .txt{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:16px 16px 15px;color:#f3ece0}
+.mfeat .no{font-family:var(--serif);font-size:.62rem;letter-spacing:.3em;color:var(--accent2)}
+.mfeat h3{font-family:var(--serif);font-size:1.06rem;line-height:1.4;margin:6px 0 3px;color:#f7f1e6;
+  text-shadow:0 1px 10px rgba(0,0,0,.45)}
+.mfeat .en{font-size:.62rem;color:#c6b79e;letter-spacing:.06em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mfeat .row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:9px}
+.mfeat .price{font-family:var(--serif);font-size:.96rem;color:#f0dcc4;letter-spacing:.05em;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.mfeat .cta{font-size:.6rem;letter-spacing:.16em;color:#f0e2cb;padding:5px 11px;border-radius:999px;
+  border:1px solid rgba(240,226,203,.55);background:rgba(18,12,7,.22);backdrop-filter:blur(4px)}
+.mcard{position:relative;display:block;aspect-ratio:1/1;overflow:hidden;background:var(--bg2)}
+.mcard img{width:100%;height:100%;object-fit:cover;object-position:center 42%;transition:transform .5s}
+.mcard:active img{transform:scale(1.04)}
+.mcard .txt{position:absolute;left:0;right:0;bottom:0;padding:26px 11px 10px;color:#f3ece0;
+  background:linear-gradient(180deg,rgba(18,12,7,0),rgba(18,12,7,.4) 55%,rgba(18,12,7,.88))}
+.mcard h3{font-family:var(--serif);font-size:.72rem;line-height:1.4;color:#f7f1e6;text-shadow:0 1px 8px rgba(0,0,0,.45);
+  min-height:2.8em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mcard .price{font-family:var(--serif);font-size:.74rem;color:#f0dcc4;margin-top:3px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
 
 /* ---------- 三理由 ---------- */
 .why{background:var(--dark);color:#e9dfcd;margin-top:32px;padding:38px 20px 42px}

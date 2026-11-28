@@ -157,14 +157,9 @@
       '<a class="btn solid" href="#shop">' + t('进入窑口', 'Enter the Kiln') + '</a>' +
       '</div></section>' +
 
-      '<section class="sec"><div class="sec-head"><h2>' + t('守光灯具', 'Light Keepers') + '</h2>' +
+      '<section class="sec"><div class="sec-head"><h2>' + t('本期精选', 'This Firing') + '</h2>' +
       '<a class="more" href="#shop">' + t('全部器物 →', 'All works →') + '</a></div>' +
-      '<div class="hscroll">' + featured.map(function (p) {
-        return '<a class="hcard" href="#p/' + esc(p.slug) + '">' +
-          '<div class="ph"><img src="' + esc(p.thumb) + '" alt="' + esc(t(p.zh, p.en)) + '" loading="lazy">' +
-          (p.sold ? '<span class="sold">' + t('已售出', 'SOLD') + '</span>' : '') + '</div>' +
-          '<h3>' + esc(nameOf(p)) + '</h3><div class="price">' + euro(p.price) + '</div></a>';
-      }).join('') + '</div></section>' +
+      mosaicHTML(featured.slice(0, 3)) + '</section>' +
 
       '<section class="sec"><div class="sec-head"><h2>' + t('新入窑', 'New from the Kiln') + '</h2>' +
       '<span class="count">' + P.length + t(' 件孤品', ' pieces') + '</span></div>' +
@@ -189,6 +184,26 @@
       '</footer>';
 
     bindToDesktop();
+  }
+
+  /* 首页精选：一大两小的编辑式排版，替代原先的横滑 */
+  function mosaicHTML(list) {
+    if (!list.length) return '';
+    var big = list[0], rest = list.slice(1, 3);
+    var html = '<div class="mosaic"><a class="mfeat" href="#p/' + esc(big.slug) + '">' +
+      '<img src="' + esc(big.imgs && big.imgs[1] ? big.imgs[1] : big.thumb) + '" alt="' + esc(nameOf(big)) + '">' +
+      '<div class="txt"><div class="no">NO. 壹 · ' + esc(catOf(big)) + '</div>' +
+      '<h3>' + esc(nameOf(big)) + '</h3>' +
+      '<div class="en">' + esc(lang === 'en' ? big.zh : big.en) + '</div>' +
+      '<div class="row"><span class="price">' + euro(big.price) + '</span>' +
+      '<span class="cta">' + t('观看细节', 'View piece') + '</span></div></div></a>';
+    html += rest.map(function (p) {
+      return '<a class="mcard" href="#p/' + esc(p.slug) + '">' +
+        '<img src="' + esc(p.thumb) + '" alt="' + esc(nameOf(p)) + '" loading="lazy">' +
+        '<div class="txt"><h3>' + esc(nameOf(p)) + '</h3>' +
+        '<div class="price">' + euro(p.price) + '</div></div></a>';
+    }).join('');
+    return html + '</div>';
   }
 
   function reason(num, h, p) {
