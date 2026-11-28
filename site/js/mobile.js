@@ -30,6 +30,7 @@
   ];
 
   var activeFilter = 'all';
+  var pendingCat = null;
   var view = $('#view');
   var tabbar = $('#tabbar');
 
@@ -143,8 +144,11 @@
 
   /* ---------------- 页面 ---------------- */
   function renderHome() {
-    var featured = P.filter(function (p) { return /lamp/.test(p.filter); }).slice(0, 6);
-    var latest = P.slice(0, 12);
+    var featured = ['vase-moon-jar', 'lamp-jar-speckle', 'master-cup-olive']
+      .map(bySlug).filter(Boolean);
+    var entry = ['mug-crackle-white', 'tea-matcha-bowl-crackle', 'master-cup-cream']
+      .map(bySlug).filter(Boolean);
+    var latest = interleave(9);
 
     view.innerHTML =
       '<section class="hero">' +
@@ -157,12 +161,20 @@
       '<a class="btn solid" href="#shop">' + t('进入窑口', 'Enter the Kiln') + '</a>' +
       '</div></section>' +
 
+      '<section class="sec"><div class="sec-head"><h2>' + t('按器类逛', 'Shop by Kind') + '</h2>' +
+      '<span class="count">' + P.length + t(' 件孤品', ' pieces') + '</span></div>' +
+      catsHTML() + '</section>' +
+
       '<section class="sec"><div class="sec-head"><h2>' + t('本期精选', 'This Firing') + '</h2>' +
       '<a class="more" href="#shop">' + t('全部器物 →', 'All works →') + '</a></div>' +
-      mosaicHTML(featured.slice(0, 3)) + '</section>' +
+      mosaicHTML(featured) + '</section>' +
+
+      '<section class="sec"><div class="sec-head"><h2>' + t('入门之选', 'Start Here') + '</h2>' +
+      '<span class="count">' + t('€38 起', 'from €38') + '</span></div>' +
+      entryHTML(entry) + '</section>' +
 
       '<section class="sec"><div class="sec-head"><h2>' + t('新入窑', 'New from the Kiln') + '</h2>' +
-      '<span class="count">' + P.length + t(' 件孤品', ' pieces') + '</span></div>' +
+      '<a class="more" href="#shop">' + t('查看全部 →', 'View all →') + '</a></div>' +
       gridHTML(latest) + '</section>' +
 
       '<section class="why">' +
@@ -184,6 +196,64 @@
       '</footer>';
 
     bindToDesktop();
+  }
+
+  /* ---------------- 首页分区数据 ---------------- */
+  var CATS = [
+    { id: 'lamp', zh: '守光灯具', en: 'Lamps', cover: 'assets/photos/featured/lamp-sphere-vermillion.webp' },
+    { id: 'tea', zh: '茶器', en: 'Tea', cover: 'assets/photos/featured/tea-gaiwan-brown.webp' },
+    { id: 'vase', zh: '花器', en: 'Vessels', cover: 'assets/photos/featured/vase-olive-crackle.webp' },
+    { id: 'mug', zh: '马克杯', en: 'Mugs', cover: 'assets/photos/featured/mug-lava.webp' },
+    { id: 'incense', zh: '香器', en: 'Incense', cover: 'assets/photos/featured/incense-tall-brown.webp' },
+    { id: 'plate', zh: '茶盘', en: 'Trays', cover: 'assets/photos/product/plate-fire-crackle/plate-fire-crackle-1.jpg' }
+  ];
+
+  function bySlug(s) {
+    for (var i = 0; i < P.length; i++) if (P[i].slug === s) return P[i];
+    return null;
+  }
+
+  function countOf(id) {
+    return P.filter(function (p) { return p.filter === id; }).length;
+  }
+
+  /* 跨品类交错取货：相邻两张不会是同一类，网格一眼看出品类多 */
+  function interleave(n) {
+    var buckets = {}, order = [];
+    P.forEach(function (p) {
+      if (!buckets[p.filter]) { buckets[p.filter] = []; order.push(p.filter); }
+      buckets[p.filter].push(p);
+    });
+    var out = [], i = 0;
+    while (out.length < n) {
+      var added = false;
+      for (var k = 0; k < order.length && out.length < n; k++) {
+        var b = buckets[order[(k + i) % order.length]];
+        if (b && b.length) { out.push(b.shift()); added = true; }
+      }
+      i++;
+      if (!added) break;
+    }
+    return out;
+  }
+
+  function catsHTML() {
+    return '<div class="cats">' + CATS.map(function (c) {
+      return '<a class="cat" href="#shop" data-cat="' + c.id + '">' +
+        '<img src="' + esc(c.cover) + '" alt="' + esc(lang === 'en' ? c.en : c.zh) + '" loading="lazy">' +
+        '<span class="lbl"><b>' + esc(lang === 'en' ? c.en : c.zh) + '</b>' +
+        '<i>' + countOf(c.id) + '</i></span></a>';
+    }).join('') + '</div>';
+  }
+
+  function entryHTML(list) {
+    if (!list.length) return '';
+    return '<div class="entry">' + list.map(function (p) {
+      return '<a href="#p/' + esc(p.slug) + '">' +
+        '<div class="ph"><img src="' + esc(p.thumb) + '" alt="' + esc(nameOf(p)) + '" loading="lazy"></div>' +
+        '<h3>' + esc(nameOf(p)) + '</h3>' +
+        '<div class="price">' + euro(p.price) + '</div></a>';
+    }).join('') + '</div>';
   }
 
   /* 首页精选：一大两小的编辑式排版，替代原先的横滑 */
@@ -341,7 +411,8 @@
       location.replace('#shop'); return;
     }
     if (h === 'shop') {
-      activeFilter = 'all';
+      if (pendingCat) { activeFilter = pendingCat; pendingCat = null; }
+      else { activeFilter = 'all'; }
       renderShop();
     } else if (h === 'craft') {
       renderCraft();
@@ -464,10 +535,15 @@
 
   /* ---------------- 事件 ---------------- */
   document.addEventListener('click', function (e) {
-    var el = e.target.closest ? e.target.closest('[data-go],[data-filter],[data-qty],[data-rm],[data-addr],[data-close]') : null;
+    var el = e.target.closest ? e.target.closest('[data-go],[data-filter],[data-cat],[data-qty],[data-rm],[data-addr],[data-close]') : null;
     if (!el) return;
 
     if (el.hasAttribute('data-close')) { closeSheets(); return; }
+    if (el.hasAttribute('data-cat')) {
+      pendingCat = el.getAttribute('data-cat');
+      if (location.hash === '#shop') { route(); }
+      return;
+    }
     if (el.hasAttribute('data-filter')) {
       activeFilter = el.getAttribute('data-filter');
       renderShop();
