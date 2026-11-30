@@ -332,6 +332,12 @@ form{display:flex;flex-direction:column;gap:16px}
 .co-summary h3{font-size:1.1rem;margin-bottom:18px}
 .co-row{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.92rem}
 .co-total{display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-size:1.05rem}
+.co-sub{color:var(--ink-soft);font-size:.88rem}
+.co-note{color:var(--ink-soft);font-size:.8rem;border-bottom:none;padding-top:2px}
+.pair-strip{padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2)}
+.pair-strip-in{display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap}
+.pair-strip h3{font-size:1.05rem;margin:0 0 4px}
+.pair-strip p{margin:0;font-size:.88rem;color:var(--ink-soft)}
 .co-total strong{font-family:var(--serif);font-size:1.35rem}
 .co-done{margin-top:18px;padding:14px 16px;background:var(--bg2);border:1px solid var(--accent2);color:var(--ink);font-size:.9rem;border-radius:4px}
 

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-zh="两件一起买 · 马克杯 + 茶杯" data-en="Pair Two · Mug + Tea Cup">Pair Two · Mug + Tea Cup</title>
+<meta name="description" data-zh="任选一款马克杯与一款茶杯，一次配齐，含礼品包装。价格等于两件单买之和，不打折。" data-en="Choose one mug and one tea cup, packed together with gift wrapping. Price equals the two pieces bought separately — no bundle discount." content="Choose one mug and one tea cup, packed together with gift wrapping.">
+<link rel="stylesheet" href="css/style.css">
+<script>(function(){try{if(localStorage.getItem('qingyuan-lang')==='zh'){document.documentElement.setAttribute('lang','zh');document.documentElement.classList.add('early-zh');setTimeout(function(){document.documentElement.classList.remove('early-zh');},1200);}}catch(e){}})();</script>
+<style>html.early-zh body{visibility:hidden}</style>
+<noscript><style>html.early-zh body{visibility:visible}</style></noscript>
+<style>
+.pair{padding:64px 0 72px}
+.pair h1{font-size:clamp(1.7rem,3.4vw,2.6rem);margin-bottom:10px}
+.pair .lede{max-width:62ch;color:var(--ink-soft);margin-bottom:28px;line-height:1.75}
+.pair-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:38px;align-items:start}
+@media(max-width:820px){.pair-grid{grid-template-columns:1fr;gap:24px}}
+.pair-imgs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair-imgs img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;display:block}
+.pair-panel{border:1px solid var(--line);border-radius:4px;padding:22px}
+.pair-panel label{display:block;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin:14px 0 6px}
+.pair-panel select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit}
+.pair-price{display:flex;align-items:baseline;gap:10px;margin:20px 0 4px;font-family:var(--serif)}
+.pair-price b{font-size:1.9rem}
+.pair-price s{color:var(--ink-soft);font-size:.95rem}
+.pair-note{font-size:.82rem;color:var(--ink-soft);line-height:1.7;margin-top:14px}
+.pair-list{margin:34px 0 0;padding-left:18px;font-size:.88rem;color:var(--ink-soft);line-height:1.9}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="index.html" class="logo" data-zh="清原" data-en="QINGYUAN">QINGYUAN</a>
+    <ul class="nav-links" id="nav">
+      <li><a href="index.html" data-zh="首页" data-en="Home">Home</a></li>
+      <li><a href="shop.html" data-zh="商店" data-en="Shop">Shop</a></li>
+      <li><a href="masters.html" data-zh="大师" data-en="Masters">Masters</a></li>
+      <li><a href="craft.html" data-zh="工艺" data-en="Craft">Craft</a></li>
+      <li><a href="about.html" data-zh="关于" data-en="About">About</a></li>
+      <li><a href="contact.html" data-zh="联系" data-en="Contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="lang-switch">
+        <button class="lang-btn" data-lang="zh">中</button>
+        <span class="lang-sep">/</span>
+        <button class="lang-btn active" data-lang="en">EN</button>
+      </div>
+      <button class="burger" id="burger" aria-label="菜单">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="pair">
+    <div class="wrap">
+      <h1 data-zh="两件一起买 · 马克杯 + 茶杯" data-en="Pair Two · Mug + Tea Cup">Pair Two · Mug + Tea Cup</h1>
+      <p class="lede" data-zh="任选一款马克杯与一款茶杯，一次配齐、礼品包装发货。价格就是两件单买相加，我们不做捆绑折扣——手作孤品的价格不该靠打折说话。"
+         data-en="Choose one mug and one tea cup — packed together and shipped gift-wrapped. The price is exactly the two pieces bought separately; we do not discount bundles. Hand-thrown, wood-fired work is not sold on markdowns.">Choose one mug and one tea cup — packed together and shipped gift-wrapped. No bundle discount.</p>
+
+      <div class="pair-grid">
+        <div class="pair-imgs">
+          <img id="img-mug" src="assets/photos/product/mug-amberfire/mug-amberfire-1.jpg" alt="">
+          <img id="img-cup" src="assets/photos/product/tea-cup-crackle/tea-cup-crackle-1.jpg" alt="">
+        </div>
+
+        <div class="pair-panel" id="pair-item" data-item data-id="set-mug-teacup"
+             data-name="两件套 · 马克杯 · 黄褐火痕 + 品茗杯 · 米白开片" data-name-en="Mug · Amber Fire + Tea Cup · Crackle" data-price="84" data-ph="">
+          <div style="font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)" data-zh="配置" data-en="Configure">Configure</div>
+
+          <label for="pick-mug" data-zh="选一款马克杯" data-en="Pick a mug">Pick a mug</label>
+          <select id="pick-mug"></select>
+
+          <label for="pick-cup" data-zh="选一款茶杯" data-en="Pick a tea cup">Pick a tea cup</label>
+          <select id="pick-cup"></select>
+
+          <div class="pair-price">
+            <b id="pair-total">€84</b>
+            <s data-zh="分购 €39 + €45" data-en="Separately €39 + €45">Separately €39 + €45</s>
+          </div>
+          <div class="pair-note" data-zh="同价，不打折。省下的是第二次下单与第二个包裹。" data-en="Same price, no discount — what you save is a second order and a second parcel.">Same price, no discount.</div>
+
+          <button class="add-cart" data-add-cart style="margin-top:18px;width:100%"
+                  data-zh="加入购物车" data-en="Add to cart">Add to cart</button>
+
+          <p class="pair-note" id="ship-hint"></p>
+        </div>
+      </div>
+
+      <ul class="pair-list">
+        <li data-zh="组合内容：1 只马克杯 + 1 只茶杯，任选（12 × 4 = 48 种搭配）" data-en="Includes 1 mug + 1 tea cup, your choice (12 × 4 = 48 pairings)">Includes 1 mug + 1 tea cup, your choice.</li>
+        <li data-zh="含礼品包装，可直接寄给收礼人" data-en="Gift wrapping included — we can ship straight to the recipient">Gift wrapping included.</li>
+        <li data-zh="两件想分开买也完全可以：分别加入购物车，收款金额一致" data-en="Prefer to buy them separately? Add each to the cart — the total is identical">You can also buy them separately.</li>
+        <li id="threshold-line"></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="logo" data-zh="清原" data-en="QINGYUAN">QINGYUAN</div>
+        <p data-zh="每一件器物，都是一窑火与泥土的偶遇，世间仅此一件。" data-en="Every piece is a meeting of fire and earth — one of a kind.">Every piece is a meeting of fire and earth — one of a kind.</p>
+      </div>
+      <div>
+        <h4 data-zh="探索" data-en="Explore">Explore</h4>
+        <ul>
+          <li><a href="shop.html" data-zh="作品" data-en="Works">Works</a></li>
+          <li><a href="craft.html" data-zh="工艺" data-en="Craft">Craft</a></li>
+          <li><a href="masters.html" data-zh="大师" data-en="Masters">Masters</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-zh="服务" data-en="Service">Service</h4>
+        <ul>
+          <li><a href="policies/shipping.html" data-zh="全球配送" data-en="Shipping">Shipping</a></li>
+          <li><a href="policies/returns.html" data-zh="退换政策" data-en="Returns">Returns</a></li>
+          <li><a href="policies/privacy.html" data-zh="隐私政策" data-en="Privacy">Privacy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-zh="联系" data-en="Contact">Contact</h4>
+        <ul>
+          <li><a href="mailto:hello@qingyuan.example">hello@qingyuan.example</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Pinterest</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span data-zh="© 2026 清原 · 版权所有" data-en="© 2026 QINGYUAN · All rights reserved">© 2026 QINGYUAN · All rights reserved</span>
+      <span data-zh="柴烧 · 大师之作 · 世间唯一" data-en="Wood-Fired · Made by Masters · One of a Kind">Wood-Fired · Made by Masters · One of a Kind</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/shipping-rates.js"></script>
+<script>
+var MUGS = [{"slug": "mug-amberfire", "zh": "马克杯 · 黄褐火痕", "en": "Mug · Amber Fire", "price": 39, "img": "assets/photos/product/mug-amberfire/mug-amberfire-1.jpg"}, {"slug": "mug-blue-ink", "zh": "马克杯 · 蓝彩水墨", "en": "Mug · Blue Ink", "price": 39, "img": "assets/photos/product/mug-blue-ink/mug-blue-ink-1.jpg"}, {"slug": "mug-blue-ombre", "zh": "柴烧马克杯 · 蓝白渐变", "en": "Wood-Fired Mug · Blue-Gradient", "price": 39, "img": "assets/photos/product/mug-blue-ombre/mug-blue-ombre-1.jpg"}, {"slug": "mug-chrysanthemum", "zh": "马克杯 · 菊割纹", "en": "Mug · Chrysanthemum Cut", "price": 39, "img": "assets/photos/product/mug-chrysanthemum/mug-chrysanthemum-1.jpg"}, {"slug": "mug-crackle", "zh": "柴烧马克杯 · 白釉黑斑开片", "en": "Wood-Fired Mug · Crackle", "price": 39, "img": "assets/photos/product/mug-crackle/mug-crackle-1.jpg"}, {"slug": "mug-crackle-white", "zh": "马克杯 · 米白开片", "en": "Mug · Crackle White", "price": 39, "img": "assets/photos/product/mug-crackle-white/mug-crackle-white-1.jpg"}, {"slug": "mug-lava", "zh": "马克杯 · 黑褐熔岩", "en": "Mug · Lava", "price": 39, "img": "assets/photos/product/mug-lava/mug-lava-1.jpg"}, {"slug": "mug-oildrop-olive", "zh": "马克杯 · 橄榄绿油滴", "en": "Mug · Olive Oil-Drop", "price": 39, "img": "assets/photos/product/mug-oildrop-olive/mug-oildrop-olive-1.jpg"}, {"slug": "mug-red-iron", "zh": "马克杯 · 红彩铁红", "en": "Mug · Red Iron", "price": 39, "img": "assets/photos/product/mug-red-iron/mug-red-iron-1.jpg"}, {"slug": "mug-ribbed-white", "zh": "柴烧马克杯 · 竖纹白釉", "en": "Wood-Fired Mug · Ribbed-White", "price": 39, "img": "assets/photos/product/mug-ribbed-white/mug-ribbed-white-1.jpg"}, {"slug": "mug-threaded", "zh": "柴烧马克杯 · 螺纹堆叠", "en": "Wood-Fired Mug · Threaded", "price": 39, "img": "assets/photos/product/mug-threaded/mug-threaded-1.jpg"}, {"slug": "mug-throwlines", "zh": "马克杯 · 拉坯纹", "en": "Mug · Throwing Lines", "price": 39, "img": "assets/photos/product/mug-throwlines/mug-throwlines-1.jpg"}];
+var CUPS = [{"slug": "tea-cup-crackle", "zh": "品茗杯 · 米白开片", "en": "Tea Cup · Crackle", "price": 45, "img": "assets/photos/product/tea-cup-crackle/tea-cup-crackle-1.jpg"}, {"slug": "tea-cup-fire", "zh": "品茗杯 · 棕褐火痕", "en": "Tea Cup · Fire Marks", "price": 45, "img": "assets/photos/product/tea-cup-fire/tea-cup-fire-1.jpg"}, {"slug": "tea-cup-pinkgray", "zh": "品茗杯 · 淡粉灰", "en": "Tea Cup · Pink-Grey", "price": 45, "img": "assets/photos/product/tea-cup-pinkgray/tea-cup-pinkgray-1.jpg"}, {"slug": "tea-cup-pinkwhite", "zh": "茶杯 · 淡粉白", "en": "Tea Cup · Pink-White", "price": 45, "img": "assets/photos/product/tea-cup-pinkwhite/tea-cup-pinkwhite-1.jpg"}];
+var SET_PRICE = 84;
+(function(){
+  var lang = (function(){try{return localStorage.getItem('qingyuan-lang')==='zh'?'zh':'en';}catch(e){return 'en';}})();
+  var selMug = document.getElementById('pick-mug');
+  var selCup = document.getElementById('pick-cup');
+  function fill(sel, list){
+    sel.innerHTML = list.map(function(p,i){
+      return '<option value="'+i+'">'+(lang==='zh'?p.zh:p.en)+'</option>';
+    }).join('');
+  }
+  fill(selMug, MUGS); fill(selCup, CUPS);
+  function sync(){
+    var m = MUGS[selMug.value] || MUGS[0];
+    var c = CUPS[selCup.value] || CUPS[0];
+    document.getElementById('img-mug').src = m.img;
+    document.getElementById('img-mug').alt = m.en;
+    document.getElementById('img-cup').src = c.img;
+    document.getElementById('img-cup').alt = c.en;
+    var el = document.getElementById('pair-item');
+    el.setAttribute('data-name', '两件套 · ' + m.zh + ' + ' + c.zh);
+    el.setAttribute('data-name-en', m.en + ' + ' + c.en);
+    el.setAttribute('data-price', String(m.price + c.price));
+    document.getElementById('pair-total').textContent = '€' + (m.price + c.price);
+  }
+  selMug.addEventListener('change', sync); selCup.addEventListener('change', sync);
+  sync();
+
+  if (window.QYShipping && window.QYShipping.TABLE) {
+    var z = window.QYShipping.TABLE.zones;
+    var parts = Object.keys(z).map(function(k){
+      var t = z[k];
+      var name = lang === 'zh' ? t.label_zh : t.label_en;
+      return t.free_threshold === null
+        ? name + (lang==='zh' ? '不设免运' : ' — no free shipping')
+        : name + (lang==='zh' ? '满 €' : ' from €') + t.free_threshold + (lang==='zh' ? ' 免运' : ' free');
+    });
+    document.getElementById('threshold-line').textContent =
+      (lang==='zh' ? '免运门槛：' : 'Free shipping: ') + parts.join(lang==='zh' ? '，' : ' · ');
+
+    var pt = z.PT.free_threshold, eu = z.EU.free_threshold;
+    document.getElementById('ship-hint').textContent = lang==='zh'
+      ? '本组合 €' + SET_PRICE + '：葡萄牙/西班牙再买 €' + Math.max(0, pt - SET_PRICE) + ' 免运，欧盟其他国家再买 €' + Math.max(0, eu - SET_PRICE) + ' 免运。'
+      : 'This pairing is €' + SET_PRICE + ': €' + Math.max(0, pt - SET_PRICE) + ' more for free shipping in PT/ES, €' + Math.max(0, eu - SET_PRICE) + ' more in the rest of the EU.';
+  }
+})();
+</script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -501,6 +501,18 @@
         var p = byId(l.id);
         return { id: l.id, name: p ? p.zh : l.id, nameEn: p ? p.en : l.id, price: p ? p.price : 0, qty: l.qty };
       }),
+      // 服务端要靠国家算运费，缺国家会被拒（400 missing_country）
+      email: f.email,
+      shipping: {
+        name: f.name,
+        phone: f.phone,
+        country: f.country,
+        line1: f.addr,
+        line2: '',
+        city: f.city,
+        postal: f.postal
+      },
+      origin: location.origin,
       returnPath: '/mobile.html'
     };
 

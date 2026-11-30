@@ -373,23 +373,61 @@
 
   // 结算页：渲染订单摘要（checkout.html）
   // 渲染结账页订单摘要（抽成函数，支付成功清空购物车后需重新调用）
+  // 运费由 site/js/shipping-rates.js（= data/shipping-rates.json 的只读副本）计算；服务端会再算一次为准
+  function currentShipping(subtotal) {
+    var el = document.getElementById('ship-country');
+    var country = el ? el.value : '';
+    if (!window.QYShipping || !country) return null;
+    return window.QYShipping.compute(country, subtotal);
+  }
+
   function renderCheckoutSummary() {
     var orderEl = document.getElementById('checkout-summary');
     if (!orderEl) return;
     var cart = getCart();
     if (!cart.length) {
       orderEl.innerHTML = '<p class="cart-empty" data-zh="购物车是空的，先去看看作品吧。" data-en="Your cart is empty — browse the collection first.">购物车是空的，先去看看作品吧。</p>';
-    } else {
-      var rows = cart.map(function (it) {
-        return '<div class="co-row"><span>' + (lang === 'zh' ? it.name : it.nameEn) + ' × ' + it.qty + '</span><strong>' + money(it.price * it.qty) + '</strong></div>';
-      }).join('');
-      orderEl.innerHTML = rows +
-        '<div class="co-total"><span data-zh="合计" data-en="Total">合计</span><strong>' + money(cartTotal()) + '</strong></div>';
+      return;
     }
+    var rows = cart.map(function (it) {
+      return '<div class="co-row"><span>' + (lang === 'zh' ? it.name : it.nameEn) + ' × ' + it.qty + '</span><strong>' + money(it.price * it.qty) + '</strong></div>';
+    }).join('');
+
+    var sub = cartTotal();
+    var ship = currentShipping(sub);
+    var shipRow = '';
+    var total = sub;
+
+    if (!ship) {
+      shipRow = '<div class="co-row"><span data-zh="运费" data-en="Shipping">运费</span><strong data-zh="选择国家后计算" data-en="Select a country">选择国家后计算</strong></div>';
+    } else if (ship.free) {
+      shipRow = '<div class="co-row"><span>' + (lang === 'zh' ? '运费 · ' + ship.label_zh : 'Shipping · ' + ship.label_en) + '</span><strong>' + (lang === 'zh' ? '免运费' : 'Free') + '</strong></div>';
+      total = sub;
+    } else {
+      shipRow = '<div class="co-row"><span>' + (lang === 'zh' ? '运费 · ' + ship.label_zh : 'Shipping · ' + ship.label_en) + '</span><strong>' + money(ship.charged) + '</strong></div>';
+      if (ship.free_threshold) {
+        var gap = ship.free_threshold - sub;
+        shipRow += '<div class="co-row co-note"><span>' +
+          (lang === 'zh'
+            ? '再买 ' + money(gap) + ' 可免运费'
+            : 'Add ' + money(gap) + ' more for free shipping') +
+          '</span><strong></strong></div>';
+      }
+      total = sub + ship.charged;
+    }
+
+    orderEl.innerHTML = rows +
+      '<div class="co-row co-sub"><span data-zh="商品小计" data-en="Subtotal">商品小计</span><strong>' + money(sub) + '</strong></div>' +
+      shipRow +
+      '<div class="co-total"><span data-zh="合计" data-en="Total">合计</span><strong>' + money(total) + '</strong></div>';
   }
 
   var orderEl = document.getElementById('checkout-summary');
   if (orderEl) { renderCheckoutSummary(); }
+
+  // 换国家即重算运费
+  var countrySel = document.getElementById('ship-country');
+  if (countrySel) { countrySel.addEventListener('change', renderCheckoutSummary); }
 
   // 结算提交：调用 Netlify Function 创建 Stripe Checkout Session 并跳转
   var checkoutForm = document.getElementById('checkout-form');

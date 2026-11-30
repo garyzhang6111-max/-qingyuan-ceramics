@@ -2,6 +2,9 @@
 // 环境变量 STRIPE_SECRET_KEY 在 Netlify 后台配置
 const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 
+// 运费与金额：价格表外置在 data/shipping-rates.json，计算逻辑在 lib/order.js + lib/shipping.js
+// 改数字只改价格表，不改代码。
+
 // 欧洲常用支付方式（需在 Stripe Dashboard 激活；商户账号须欧洲注册）
 // 默认只开 card（信用卡，始终可用）；其他方式需在 Stripe 后台逐个激活后，
 // 通过环境变量 STRIPE_PAYMENT_METHODS（逗号分隔）追加，例如：
@@ -40,33 +43,22 @@ exports.handler = async (event) => {
     const returnPath = ALLOWED_RETURN_PATHS.indexOf(body.returnPath) > -1 ? body.returnPath : '/checkout.html';
 
     if (!items.length) {
-      return { statusCode: 400, headers, body: JSON.stringify({ error: 'No items in order' }) };
+      return { statusCode: 400, headers, body: JSON.stringify({ error: 'No items in order', code: 'empty_cart' }) };
     }
 
-    // 构建 line_items：金额单位为「分」，必须为正整数
-    const line_items = items.map((it) => {
-      const unitAmount = Math.round(Number(it.price) * 100);
-      if (!Number.isFinite(unitAmount) || unitAmount <= 0) {
-        throw new Error(`Invalid price for item: ${it.name || it.id}`);
-      }
-      return {
-        quantity: Math.max(1, Math.round(it.qty || 1)),
-        price_data: {
-          currency: 'eur', // 欧洲站，欧元
-          unit_amount: unitAmount,
-          product_data: {
-            name: it.nameEn || it.name || it.id || 'Item',
-          },
-        },
-      };
-    });
-
-    // 站内表单已收集完整收货地址 → 不再让 Stripe 页重复收集（避免双重填写）
-    // Stripe Checkout 不支持直接预填收货表单，因此地址走两条正规通道：
-    //   1) payment_intent_data.shipping —— 地址挂在 PaymentIntent 上，Stripe Dashboard 可见
-    //   2) metadata.shipping_json —— 订单元数据，webhook 落库时解析
+    // 收货信息（站内表单已收集）：运费需要国家才能算
     const shipping = body.shipping || null;
     const hasFullShipping = shipping && shipping.name && shipping.line1 && shipping.city && shipping.country;
+    const country = (shipping && shipping.country ? String(shipping.country) : '').trim().toUpperCase();
+
+    // 金额与运费全部在服务端算：前端传来的 price 只作为单价来源，运费不由前端决定
+    const order = require('./lib/order').buildOrder(items, country);
+    if (!order.ok) {
+      return { statusCode: 400, headers, body: JSON.stringify({ error: order.error, code: order.code }) };
+    }
+    const line_items = order.line_items;
+    const subtotal = order.subtotal;
+    const ship = order.ship;
 
     const session = await stripe.checkout.sessions.create({
       mode: 'payment',
@@ -104,6 +96,9 @@ exports.handler = async (event) => {
       cancel_url: `${origin}${returnPath}?payment=cancel`,
       metadata: {
         order: body.orderNo || '',
+        shipping_zone: ship.zone || '',
+        shipping_amount: String(ship.charged),
+        shipping_basis_subtotal: String(subtotal),
         shipping_json: hasFullShipping ? JSON.stringify({
           name: shipping.name,
           phone: shipping.phone || '',

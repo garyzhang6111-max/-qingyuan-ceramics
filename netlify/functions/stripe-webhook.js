@@ -74,7 +74,10 @@ exports.handler = async (event) => {
       order_no: full.metadata && full.metadata.order ? full.metadata.order : '',
       session_id: full.id,
       created_at: new Date(full.created * 1000).toISOString(),
-      amount_total: full.amount_total,          // 单位：分
+      amount_total: full.amount_total,          // 单位：分（含运费行）
+      shipping_zone: (full.metadata && full.metadata.shipping_zone) || '',
+      shipping_amount: (full.metadata && full.metadata.shipping_amount) || '',
+      shipping_basis_subtotal: (full.metadata && full.metadata.shipping_basis_subtotal) || '',
       currency: full.currency,
       payment_status: full.payment_status,
       customer_email: full.customer_details ? full.customer_details.email : (full.customer_email || ''),

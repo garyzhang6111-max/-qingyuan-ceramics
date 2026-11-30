@@ -44,7 +44,7 @@
         <div class="co-summary">
           <h3 data-zh="订单摘要" data-en="Order Summary">Order Summary</h3>
           <div id="checkout-summary"></div>
-          <div class="cart-note" style="text-align:left;margin-top:16px" data-zh="全球包邮（满 €200），含关税（DDP）。孤品付款后锁定，售出即无。" data-en="Free worldwide shipping over €200, duties included (DDP). One-offs are reserved on payment.">Free worldwide shipping over €200, duties included (DDP). One-offs are reserved on payment.</div>
+          <div class="cart-note" id="ship-note" style="text-align:left;margin-top:16px" data-zh="运费：葡萄牙/西班牙满 €120 免，欧盟其他国家满 €150 免，非欧盟 €19.90。含关税（DDP）。孤品付款后锁定，售出即无。" data-en="Shipping: free in PT/ES from €120, rest of EU from €150; outside the EU €19.90. Duties included (DDP). One-offs are reserved on payment.">Shipping: free in PT/ES from €120, rest of EU from €150; outside the EU €19.90. Duties included (DDP). One-offs are reserved on payment.</div>
         </div>
 
         <!-- 收货表单 -->
@@ -193,6 +193,26 @@
   </div>
 </footer>
 
+<script src="js/shipping-rates.js"></script>
 <script src="js/main.js"></script>
+<script>
+/* 结账页运费说明：数字取自 data/shipping-rates.json，避免与价格表漂移。
+   DDP 口径仍待策略师裁决（政策页写关税自理），此处保持原文案未改。 */
+(function () {
+  if (!window.QYShipping || !window.QYShipping.TABLE) return;
+  var z = window.QYShipping.TABLE.zones;
+  var zh = '运费：葡萄牙/西班牙满 €' + z.PT.free_threshold + ' 免，欧盟其他国家满 €' + z.EU.free_threshold +
+           ' 免，非欧盟 €' + z.NON_EU.amount.toFixed(2) + '。含关税（DDP）。孤品付款后锁定，售出即无。';
+  var en = 'Shipping: free in PT/ES from €' + z.PT.free_threshold + ', rest of EU from €' + z.EU.free_threshold +
+           '; outside the EU €' + z.NON_EU.amount.toFixed(2) + '. Duties included (DDP). One-offs are reserved on payment.';
+  var el = document.getElementById('ship-note');
+  if (!el) return;
+  el.setAttribute('data-zh', zh);
+  el.setAttribute('data-en', en);
+  var isZh = false;
+  try { isZh = localStorage.getItem('qingyuan-lang') === 'zh'; } catch (e) {}
+  el.textContent = isZh ? zh : en;
+})();
+</script>
 </body>
 </html>
